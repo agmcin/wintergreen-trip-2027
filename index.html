@@ -318,8 +318,8 @@ let draft={};
 function finalists(){return H.filter(h=>!out.has(h.id))}
 function renderVote(){
  const F=finalists();
- $('voteIntro').textContent=F.length+' houses are still in. Pick your name, then give your 1st, 2nd and 3rd choice (3, 2 and 1 points).'+(db?'':' Couldn’t reach the shared database, so votes save on this device for now.');
- $('famPick').innerHTML=VOTERS.map(([k,n])=>'<button class="chip" data-fam="'+k+'" aria-pressed="'+(myFam===k)+'">'+n+'</button>').join('');
+ $('voteIntro').textContent=F.length+' houses are still in. Give your 1st, 2nd and 3rd choice (3, 2 and 1 points).'+(db?'':' Couldn’t reach the shared database, so votes save on this device for now.');
+ $('famPick').innerHTML=myFam?'<p style="margin:0 0 6px">Voting as <b>'+esc(VN[myFam])+'</b>. Not you? Use the link at the top of the page.</p>':'<button type="button" class="btn main" id="pickName">Pick your name to vote</button>';
  const cur=draft;
  $('voteList').innerHTML=F.map(h=>'<div class="vrow"><img src="'+h.imgs[0]+'" alt=""><div><b>'+esc(h.name)+'</b><div class="muted">'+money(h.total/3)+' per family · '+h.br+' BR · '+(h.hot?'hot tub':'no hot tub')+((scores[h.id]?.s)?' · Alex’s score '+'★'.repeat(scores[h.id].s):'')+'</div></div><div class="rk">'+[1,2,3].map(r=>'<button data-r="'+r+'" data-h="'+h.id+'" class="'+(cur[r]===h.id?'on':'')+'" aria-label="Rank '+esc(h.name)+' number '+r+'">'+r+'</button>').join('')+'</div></div>').join('');
  $('saveVote').disabled=!myFam;$('voteState').textContent=myFam?(votes[myFam]?'Saved vote on file for '+VN[myFam]+'.':''):'Choose your name first.';
@@ -338,7 +338,7 @@ function renderMe(){const m=$('meBox');if(!m)return;m.innerHTML=myFam?'Hi, <b>'+
 document.addEventListener('click',async e=>{if(e.target.id!=='devLink')return;const u=location.origin+location.pathname+'?k='+myTok+'&n='+myFam;try{await navigator.clipboard.writeText(u);toast('Copied. Open it on your other phone or computer (keep it private).')}catch(_){prompt('Open this link on your other device (keep it private):',u)}});
 document.addEventListener('click',e=>{if(e.target.id==='meChange'){meChange();return}const b=e.target.closest('[data-who]');if(b){if(b.dataset.who)setMe(b.dataset.who);else $('whoOv').classList.add('hide')}});
 function loadDraft(){draft=Object.assign({},votes[myFam]?.ranks||{})}
-$('famPick').addEventListener('click',e=>{const b=e.target.closest('[data-fam]');if(!b)return;setMe(b.dataset.fam)});
+$('famPick').addEventListener('click',e=>{if(e.target.id==='pickName')$('whoOv').classList.remove('hide')});
 $('voteList').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=+b.dataset.r,id=b.dataset.h;for(const k of [1,2,3])if(draft[k]===id)delete draft[k];draft[r]=id;renderVote()});
 $('saveVote').onclick=async()=>{if(!myFam||!canPick(myFam))return;const v={ranks:Object.assign({},draft),at:Date.now()};votes[myFam]=v;
  try{localStorage.setItem('wg-votes',JSON.stringify(votes))}catch(_){}
@@ -348,7 +348,9 @@ function renderResults(){voteBadge();
  const pts={};for(const f in votes){const r=votes[f].ranks||{};for(const k of [1,2,3])if(r[k])pts[r[k]]=(pts[r[k]]||0)+(4-k)}
  const rows=Object.entries(pts).sort((a,b)=>b[1]-a[1]);const mx=rows[0]?.[1]||1;
  const who=VOTERS.map(([k,n])=>n+(votes[k]?' ✓':' (waiting)')).join(' · ');
- $('results').innerHTML='<p class="muted">'+who+'</p>'+(rows.length?rows.map(([id,p])=>{const h=H.find(x=>x.id===id);return h?'<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>'+esc(h.name)+'</b><span>'+p+' pts</span></div><div class="meter"><i style="width:'+(p/mx*100)+'%"></i></div></div>':''}).join(''):'<p>No votes yet.</p>')}
+ const ord=['1st','2nd','3rd'];const nm=id=>{const h=H.find(x=>x.id===id);return h?esc(h.name):'—'};
+ const each='<h3 style="margin:18px 0 8px">Everyone\u2019s picks</h3><table class="stack"><thead><tr><th>Person</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead><tbody>'+VOTERS.map(([k,n])=>{const r=votes[k]?.ranks;return '<tr><td><b>'+esc(n)+'</b></td>'+(r?[1,2,3].map(i=>'<td data-l="'+ord[i-1]+'">'+(r[i]?nm(r[i]):'—')+'</td>').join(''):'<td colspan="3" class="muted">Hasn\u2019t voted yet</td>')+'</tr>'}).join('')+'</tbody></table>';
+ $('results').innerHTML='<p class="muted">'+who+'</p>'+(rows.length?rows.map(([id,p])=>{const h=H.find(x=>x.id===id);return h?'<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>'+esc(h.name)+'</b><span>'+p+' pts</span></div><div class="meter"><i style="width:'+(p/mx*100)+'%"></i></div></div>':''}).join(''):'<p>No votes yet.</p>')+each}
 function groupText(){const F=finalists().sort((a,b)=>a.total-b.total);
  $('groupText').value='Wintergreen houses for Jan 28–31, the finalists (all-in total / per family):\n\n'+F.map((h,i)=>(i+1)+'. '+h.name+': '+money(h.total)+' / '+money(h.total/3)+' each. '+h.br+' BR, '+(h.hot?'hot tub':'no hot tub')+(h.pit?', fire pit':'')+(h.pets?', pets OK':'')+'\n   '+h.url.split('?')[0]).join('\n')+'\n\nOpen the planner page to see photos and vote, or just reply with your top 3!'}
 $('copyText').onclick=async()=>{try{await navigator.clipboard.writeText($('groupText').value);toast('Copied')}catch(e){$('groupText').select();toast('Select all and copy')}};
