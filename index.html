@@ -430,7 +430,7 @@ function mkDb(sb){
  db.collection('claims').onSnapshot(q=>{claims={};q.docs.forEach(d=>{const h=d.data()&&d.data().h;if(h)claims[d.id]=h});
   if(myFam&&LOCKED.includes(myFam)&&claims[myFam]&&claims[myFam]!==myHash){myFam='';try{localStorage.setItem('wg-me','')}catch(_){}loadDraft();renderVote()}
   const was=isOwner;isOwner=ownerNow();renderWho();renderMe();if(was!==isOwner)renderHouses()},()=>{});
- if(myFam&&LOCKED.includes(myFam)&&!claims[myFam]){await setMe(myFam)}
+ if(myFam&&LOCKED.includes(myFam)&&claims[myFam]!==myHash){myFam='';try{localStorage.setItem('wg-me','')}catch(_){}loadDraft();renderVote();renderMe()}
  if(!isOwner)document.querySelectorAll('[data-x]').forEach(b=>b.title='Only Alex’s cross-offs are shared');
 })();
 }
