@@ -121,7 +121,7 @@ td input,td select{width:100%;border:1px solid var(--line);border-radius:10px;pa
 .mebox{margin-top:12px;color:#fff;font-size:15px}.mebox button{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:6px 2px;min-height:32px}
 .whoov{position:fixed;inset:0;background:rgba(10,20,15,.6);z-index:5000;display:flex;align-items:center;justify-content:center;padding:16px}
 .whobox{background:var(--card);color:var(--ink);border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.whobox h2{margin:0 0 6px}.whogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.whogrid .btn{min-height:48px;font-size:17px}
+.whobox h2{margin:0 0 6px}.whogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.whogrid .btn{min-height:48px;font-size:17px}.whogrid .btn.taken,.fam .chip.taken{text-decoration:line-through;opacity:.45;cursor:not-allowed}
 .addrow{display:flex;gap:8px;margin-top:12px}.addrow input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;min-height:44px;color:var(--ink)}
 .rm{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--bad);font-size:20px;cursor:pointer;flex:none}
 .ck .rm{margin-left:auto}td.rmc{width:52px}
@@ -324,18 +324,19 @@ function renderVote(){
  $('voteList').innerHTML=F.map(h=>'<div class="vrow"><img src="'+h.imgs[0]+'" alt=""><div><b>'+esc(h.name)+'</b><div class="muted">'+money(h.total/3)+' per family · '+h.br+' BR · '+(h.hot?'hot tub':'no hot tub')+((scores[h.id]?.s)?' · Alex’s score '+'★'.repeat(scores[h.id].s):'')+'</div></div><div class="rk">'+[1,2,3].map(r=>'<button data-r="'+r+'" data-h="'+h.id+'" class="'+(cur[r]===h.id?'on':'')+'" aria-label="Rank '+esc(h.name)+' number '+r+'">'+r+'</button>').join('')+'</div></div>').join('');
  $('saveVote').disabled=!myFam;$('voteState').textContent=myFam?(votes[myFam]?'Saved vote on file for '+VN[myFam]+'.':''):'Choose your name first.';
  renderResults();groupText()}
-const LOCKED=['alex'];let claims={},myTok='',myHash='';try{myTok=localStorage.getItem('wg-tok')||''}catch(_){}
+const LOCKED=VOTERS.map(v=>v[0]);let claims={},myTok='',myHash='';try{myTok=localStorage.getItem('wg-tok')||''}catch(_){}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const canPick=k=>!LOCKED.includes(k)||!claims[k]||claims[k]===myHash;
-function renderWho(){document.querySelectorAll('[data-who]').forEach(b=>{const k=b.dataset.who;if(!k)return;const ok=canPick(k);b.disabled=!ok;b.textContent=VN[k]+(ok?'':' (taken)')});document.querySelectorAll('#famPick [data-fam]').forEach(b=>{const ok=canPick(b.dataset.fam);b.disabled=!ok;if(!ok)b.title='Already taken on another device'})}
+function renderWho(){document.querySelectorAll('[data-who]').forEach(b=>{const k=b.dataset.who;if(!k)return;const ok=canPick(k);b.disabled=!ok;b.classList.toggle('taken',!ok);b.textContent=VN[k];b.setAttribute('aria-label',VN[k]+(ok?'':' (already taken)'))});document.querySelectorAll('#famPick [data-fam]').forEach(b=>{const ok=canPick(b.dataset.fam);b.disabled=!ok;b.classList.toggle('taken',!ok);b.title=ok?'':'Already taken'})}
 function ownerNow(){return myFam==='alex'&&!!myHash&&claims.alex===myHash}
 async function claim(k){if(!LOCKED.includes(k))return true;if(claims[k])return claims[k]===myHash;if(!db){toast('Can\u2019t reach the shared page right now. Try again in a moment.');return false}
  if(!myTok){myTok=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('wg-tok',myTok)}catch(_){}myHash=await sha(myTok)}
  try{await db.doc('claims/'+k).set({h:myHash,at:Date.now()});claims[k]=myHash;return true}catch(e){toast('Couldn\u2019t save that. Try again.');return false}}
+async function meChange(){if(myFam&&claims[myFam]&&claims[myFam]===myHash){const n=VN[myFam];if(!confirm('Not '+n+'? This frees up the name '+n+' and removes '+n+'’s vote.'))return;const k=myFam;try{await db.doc('votes/'+k).delete()}catch(_){}try{await db.doc('claims/'+k).delete()}catch(_){}delete claims[k];delete votes[k];try{localStorage.setItem('wg-votes',JSON.stringify(votes))}catch(_){}myFam='';isOwner=false;try{localStorage.setItem('wg-me','')}catch(_){}loadDraft();renderVote();renderMe();renderWho();renderHouses();toast(n+' is free again')}$('whoOv').classList.remove('hide')}
 async function setMe(k){if(VN[k]&&!canPick(k)){toast(VN[k]+' is already taken on another device');return}if(VN[k]&&!(await claim(k)))return;myFam=VN[k]?k:'';isOwner=ownerNow();try{localStorage.setItem('wg-me',myFam)}catch(_){}loadDraft();renderVote();renderMe();renderWho();renderHouses();const o=$('whoOv');if(o)o.classList.add('hide')}
-function renderMe(){const m=$('meBox');if(!m)return;m.innerHTML=myFam?'Hi, <b>'+esc(VN[myFam])+'</b> · <button type="button" id="meChange">Not you?</button>'+(ownerNow()?' · <button type="button" id="devLink">Copy link for your other devices</button>':''):'<button type="button" id="meChange">Pick your name to vote</button>'}
-document.addEventListener('click',async e=>{if(e.target.id!=='devLink')return;const u=location.origin+location.pathname+'?k='+myTok;try{await navigator.clipboard.writeText(u);toast('Copied. Open it on your other phone or computer (keep it private).')}catch(_){prompt('Open this link on your other device (keep it private):',u)}});
-document.addEventListener('click',e=>{if(e.target.id==='meChange'){$('whoOv').classList.remove('hide');return}const b=e.target.closest('[data-who]');if(b){if(b.dataset.who)setMe(b.dataset.who);else $('whoOv').classList.add('hide')}});
+function renderMe(){const m=$('meBox');if(!m)return;m.innerHTML=myFam?'Hi, <b>'+esc(VN[myFam])+'</b> · <button type="button" id="meChange">Not you?</button>'+((myFam&&claims[myFam]&&claims[myFam]===myHash)?' · <button type="button" id="devLink">Copy link for your other devices</button>':''):'<button type="button" id="meChange">Pick your name to vote</button>'}
+document.addEventListener('click',async e=>{if(e.target.id!=='devLink')return;const u=location.origin+location.pathname+'?k='+myTok+'&n='+myFam;try{await navigator.clipboard.writeText(u);toast('Copied. Open it on your other phone or computer (keep it private).')}catch(_){prompt('Open this link on your other device (keep it private):',u)}});
+document.addEventListener('click',e=>{if(e.target.id==='meChange'){meChange();return}const b=e.target.closest('[data-who]');if(b){if(b.dataset.who)setMe(b.dataset.who);else $('whoOv').classList.add('hide')}});
 function loadDraft(){draft=Object.assign({},votes[myFam]?.ranks||{})}
 $('famPick').addEventListener('click',e=>{const b=e.target.closest('[data-fam]');if(!b)return;setMe(b.dataset.fam)});
 $('voteList').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=+b.dataset.r,id=b.dataset.h;for(const k of [1,2,3])if(draft[k]===id)delete draft[k];draft[r]=id;renderVote()});
@@ -408,11 +409,11 @@ function mkDb(sb){
  return{
   async init(){const{data,error}=await sb.from('docs').select('path,data');if(error)throw error;data.forEach(r=>cache.set(r.path,r.data));
    sb.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},pl=>{if(pl.eventType==='DELETE'){const p=pl.old&&pl.old.path;if(p){cache.delete(p);notify(p)}}else if(pl.new&&pl.new.path){if(JSON.stringify(cache.get(pl.new.path))===JSON.stringify(pl.new.data))return;cache.set(pl.new.path,pl.new.data);notify(pl.new.path)}}).subscribe()},
-  doc(p){return{async set(v){const v2=JSON.parse(JSON.stringify(v));cache.set(p,v2);const{error}=await sb.from('docs').upsert({path:p,data:v2,updated_at:new Date().toISOString()});if(error)throw error;notify(p)},onSnapshot(cb){subs.push({t:'d',k:p,cb});cb(snapDoc(p))}}},
+  doc(p){return{async set(v){const v2=JSON.parse(JSON.stringify(v));cache.set(p,v2);const{error}=await sb.from('docs').upsert({path:p,data:v2,updated_at:new Date().toISOString()});if(error)throw error;notify(p)},onSnapshot(cb){subs.push({t:'d',k:p,cb});cb(snapDoc(p))},async delete(){cache.delete(p);const{error}=await sb.from('docs').delete().eq('path',p);if(error)throw error;notify(p)}}},
   collection(c){return{onSnapshot(cb){subs.push({t:'c',k:c,cb});cb(snapColl(c))}}}
  }}
 (async()=>{
- try{const q=new URLSearchParams(location.search);const k=q.get('k');if(k&&/^[0-9a-f]{32}$/.test(k)){myTok=k;localStorage.setItem('wg-tok',k);myFam='alex';localStorage.setItem('wg-me','alex');history.replaceState(null,'',location.pathname+location.hash)}}catch(_){}
+ try{const q=new URLSearchParams(location.search);const k=q.get('k');if(k&&/^[0-9a-f]{32}$/.test(k)){const n=VN[q.get('n')]?q.get('n'):'alex';myTok=k;localStorage.setItem('wg-tok',k);myFam=n;localStorage.setItem('wg-me',n);history.replaceState(null,'',location.pathname+location.hash)}}catch(_){}
  if(myTok)try{myHash=await sha(myTok)}catch(_){}
  isOwner=false;
  try{if(!window.supabase)throw 0;const sb=window.supabase.createClient(SB_URL,SB_KEY);db=mkDb(sb);await db.init()}catch(e){db=null;console.warn('shared db unavailable',e)}
