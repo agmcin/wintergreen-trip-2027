@@ -140,22 +140,158 @@ td input,td select{width:100%;border:1px solid var(--line);border-radius:10px;pa
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:10px 0 0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.vrow{grid-template-columns:64px 1fr}.vrow img{width:64px;height:48px}.vrow .rk{grid-column:1/-1}}
 @media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+
+#kpis{display:none}
+nav a.main{font-size:17px}
+nav .arch{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:auto;font-size:13px;opacity:.85}
+nav .arch .archl{opacity:.8;margin-right:2px}
+nav .arch a{font-size:13px;padding:4px 10px;min-height:32px;border:1px solid rgba(255,255,255,.25);background:transparent;font-weight:500}
+nav .arch a.on{background:#fff;color:var(--pine)}
+nav .arch .vb{font-size:11px;opacity:.8;font-weight:400;background:none;color:inherit;padding:0}
+.trip{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.trip{grid-template-columns:1fr}}
+.trip .col{max-width:none;margin:0}
+.hhero{border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin:-4px 0 14px;cursor:zoom-in}
+.hhero img{width:100%;height:100%;object-fit:cover;display:block}
+.house h2{font-size:clamp(24px,3vw,32px)}
+.hfacts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 12px;color:var(--mute);font-size:15px}
+.hfacts b{color:var(--ink)}
+.hbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.hbook div{background:var(--pine2);border-radius:12px;padding:10px 12px}
+.hbook b{display:block;font:800 20px/1.2 Archivo,sans-serif}.hbook span{font-size:13px;color:var(--mute)}
+.hlinks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.hlinks a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.hfeat{columns:2 220px;margin:10px 0 0;padding-left:18px}.hfeat li{margin:2px 0;break-inside:avoid}
+.floors{display:grid;gap:10px;margin:10px 0 0}
+.floors div{border-left:4px solid var(--pine);padding:2px 0 2px 12px}
+.floors b{display:inline-block;min-width:7.5em}
+.pgrp h3{font-size:18px;margin:20px 0 8px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pgrid figure{margin:0;cursor:zoom-in}
+.pgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--pine2)}
+.pgrid.fp img{object-fit:contain;background:#fff}
+.pgrid figcaption{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.3}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lb[hidden]{display:none}
+.paid{display:inline-flex;gap:6px;align-items:center;font-size:14px;min-height:36px}.paid input{width:20px;height:20px}
+.tmap{display:block;border-radius:12px;overflow:hidden;margin-top:8px}.tmap img{width:100%;display:block}
+.rlinks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.rlinks li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.rlinks li:first-child{border-top:0}
+.rlinks a{font-weight:600}.rlinks span{color:var(--mute);font-size:14px}
+.wx{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.wx>p{grid-column:1/-1;margin:0}
+.wxp{background:var(--pine2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.wxp b{font-size:14px}.wxt{font:800 24px/1.1 Archivo,sans-serif}
+.cam{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--pine2)}.cam iframe{width:100%;height:100%;border:0;display:block}
+.jump{display:none;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}.jump a{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--pine2);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+@media(max-width:900px){.jump{display:flex}}
+[id^=j-],#photos{scroll-margin-top:12px}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);border-radius:8px;background:#fff}
+.lb p{color:#fff;margin:10px 0 0;text-align:center}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.15);color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <h1>Wintergreen houses, Jan 28–31</h1>
-  <p class="sub">17 houses inside Wintergreen Resort, all available for Thu Jan 28 to Sun Jan 31, 2027 (3 nights). Prices for the remaining houses are totals with tax, checked Dec 16, split three ways. Score the ones you like, cross off the ones you don't, check the map, then send the rest out for a vote.</p>
+  <h1>Wintergreen ski trip, Jan 28–31</h1>
+  <p class="sub">Three families, three nights at Pleasant Point in Wintergreen Resort. Thursday, January 28 to Sunday, January 31, 2027.</p>
   <div class="kpis" id="kpis"></div>
-  <nav id="tabs"><a href="#houses">🏠 Houses</a><a href="#map">🗺️ Map</a><a href="#vote" class="vote">🗳️ Vote <span class="vb" id="voteBadge">0/3 voted</span></a><a href="#meals">🍽️ Meals &amp; logistics</a></nav>
+  <nav id="tabs"><a href="#trip" class="main">🏡 The house &amp; plans</a><a href="#resort" class="main">⛷️ Wintergreen Resort</a><span class="arch"><span class="archl">House search (done):</span><a href="#houses">Houses</a><a href="#map">Map</a><a href="#vote">Vote <span class="vb" id="voteBadge">0/3 voted</span></a></span></nav>
 <div class="mebox" id="meBox"></div>
 </div></header>
 <div class="whoov hide" id="whoOv" role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="whobox"><h2 id="whoT">Who are you?</h2><p class="muted">Pick your name so your vote counts as yours. You can change it later.</p><div class="whogrid"><button type="button" class="btn main" data-who="alex">Alex</button><button type="button" class="btn main" data-who="nikki">Nikki</button><button type="button" class="btn main" data-who="silas">Silas</button><button type="button" class="btn main" data-who="jen">Jen</button><button type="button" class="btn main" data-who="jesse">Jesse</button><button type="button" class="btn main" data-who="jackie">Jackie</button></div><button type="button" class="btn" data-who="" style="margin-top:12px">Just looking</button></div></div>
 
 <main class="band"><div class="wrap">
-<section id="v-houses">
-  <div class="votecall"><div><b>Time to vote!</b><div class="muted" id="voteCallSub">Each family picks its top 3 houses.</div></div><a href="#vote">Go vote →</a></div>
+<section id="v-trip"><div class="trip">
+<div><div class="panel house">
+ <div class="jump"><a href="#photos">Photos</a><a href="#j-meals">Meals</a><a href="#j-bring">Bringing</a><a href="#j-cost">Cost</a><a href="#j-todo">To-do</a></div>
+ <div class="hhero" data-big="img/house/57.jpg" data-cap="Pleasant Point at dusk"><img src="img/house/57.jpg" alt="Pleasant Point at dusk"></div>
+ <h2>Pleasant Point</h2>
+ <div class="hfacts"><span><b>6</b> bedrooms</span><span><b>4</b> baths</span><span>Sleeps <b>16</b></span><span><b>3</b> levels</span><span>About <b>5 min</b> to the slopes</span></div>
+ <div class="hbook">
+  <div><b>Booked</b><span>Direct with the host</span></div>
+  <div><b>$2,849</b><span>Total with tax</span></div>
+  <div><b>$950</b><span>Per family</span></div>
+  <div><b>Thu 1/28 → Sun 1/31</b><span>3 nights</span></div>
+ </div>
+ <div class="hlinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pleasant+Point+Wintergreen+Vacation+Rental" target="_blank" rel="noopener">Google Maps</a><a href="https://maps.apple.com/?q=Pleasant%20Point&amp;ll=37.9281817,-78.9478825" target="_blank" rel="noopener">Apple Maps</a><a href="https://wintergreenvacationrental.com/property/mountain-retreat-fam-friendly-hot-tub-sauna" target="_blank" rel="noopener">House listing</a><a href="https://www.airbnb.com/rooms/1152275084738917966" target="_blank" rel="noopener">Reviews (Airbnb)</a></div>
+ <h3 style="margin-top:18px">Bedrooms</h3>
+ <div class="floors">
+  <div><b>Main floor</b>King (private bath) · Queen</div>
+  <div><b>Lower level</b>King · Queen · Bunk room (twin over full)</div>
+  <div><b>Loft</b>King + twin + twin trundle</div>
+ </div>
+ <h3 style="margin-top:18px">Amenities</h3>
+ <ul class="hfeat">
+  <li>Hot tub + sauna</li>
+  <li>Propane fire pit</li>
+  <li>Griddle + pizza oven</li>
+  <li>Game room + arcade</li>
+  <li>Dogs allowed (fee)</li>
+  <li>EV charger</li>
+ </ul>
+ <div class="pgrp" id="photos"><h3>Outside</h3><div class="pgrid"><figure data-big="img/house/01.jpg" data-cap="Front of the house and deck"><img src="img/house/t/01.jpg" alt="Front of the house and deck" loading="lazy"><figcaption>Front of the house and deck</figcaption></figure><figure data-big="img/house/31.jpg" data-cap="Deck with the propane fire pit"><img src="img/house/t/31.jpg" alt="Deck with the propane fire pit" loading="lazy"><figcaption>Deck with the propane fire pit</figcaption></figure><figure data-big="img/house/02.jpg" data-cap="Screened porch with hot tub and sauna"><img src="img/house/t/02.jpg" alt="Screened porch with hot tub and sauna" loading="lazy"><figcaption>Screened porch with hot tub and sauna</figcaption></figure><figure data-big="img/house/58.jpg" data-cap="Screened porch dining"><img src="img/house/t/58.jpg" alt="Screened porch dining" loading="lazy"><figcaption>Screened porch dining</figcaption></figure><figure data-big="img/house/51.jpg" data-cap="Deck dining"><img src="img/house/t/51.jpg" alt="Deck dining" loading="lazy"><figcaption>Deck dining</figcaption></figure><figure data-big="img/house/50.jpg" data-cap="Pizza oven"><img src="img/house/t/50.jpg" alt="Pizza oven" loading="lazy"><figcaption>Pizza oven</figcaption></figure></div></div><div class="pgrp"><h3>Bedrooms</h3><div class="pgrid"><figure data-big="img/house/07.jpg" data-cap="Main-floor primary: king, private bath"><img src="img/house/t/07.jpg" alt="Main-floor primary: king, private bath" loading="lazy"><figcaption>Main-floor primary: king, private bath</figcaption></figure><figure data-big="img/house/24.jpg" data-cap="Queen bedroom"><img src="img/house/t/24.jpg" alt="Queen bedroom" loading="lazy"><figcaption>Queen bedroom</figcaption></figure><figure data-big="img/house/28.jpg" data-cap="Queen bedroom (the sunny room)"><img src="img/house/t/28.jpg" alt="Queen bedroom (the sunny room)" loading="lazy"><figcaption>Queen bedroom (the sunny room)</figcaption></figure><figure data-big="img/house/44.jpg" data-cap="King bedroom"><img src="img/house/t/44.jpg" alt="King bedroom" loading="lazy"><figcaption>King bedroom</figcaption></figure><figure data-big="img/house/63.jpg" data-cap="King bedroom"><img src="img/house/t/63.jpg" alt="King bedroom" loading="lazy"><figcaption>King bedroom</figcaption></figure><figure data-big="img/house/32.jpg" data-cap="Bunk room: twin over full, with a slide"><img src="img/house/t/32.jpg" alt="Bunk room: twin over full, with a slide" loading="lazy"><figcaption>Bunk room: twin over full, with a slide</figcaption></figure><figure data-big="img/house/25.jpg" data-cap="Twin daybed with TV"><img src="img/house/t/25.jpg" alt="Twin daybed with TV" loading="lazy"><figcaption>Twin daybed with TV</figcaption></figure></div></div><div class="pgrp"><h3>Kitchen and living</h3><div class="pgrid"><figure data-big="img/house/06.jpg" data-cap="Kitchen"><img src="img/house/t/06.jpg" alt="Kitchen" loading="lazy"><figcaption>Kitchen</figcaption></figure><figure data-big="img/house/39.jpg" data-cap="Kitchen and great room"><img src="img/house/t/39.jpg" alt="Kitchen and great room" loading="lazy"><figcaption>Kitchen and great room</figcaption></figure><figure data-big="img/house/70.jpg" data-cap="Dining table"><img src="img/house/t/70.jpg" alt="Dining table" loading="lazy"><figcaption>Dining table</figcaption></figure><figure data-big="img/house/04.jpg" data-cap="Great room with wood fireplace"><img src="img/house/t/04.jpg" alt="Great room with wood fireplace" loading="lazy"><figcaption>Great room with wood fireplace</figcaption></figure><figure data-big="img/house/65.jpg" data-cap="Great room"><img src="img/house/t/65.jpg" alt="Great room" loading="lazy"><figcaption>Great room</figcaption></figure><figure data-big="img/house/41.jpg" data-cap="Lower-level wet bar"><img src="img/house/t/41.jpg" alt="Lower-level wet bar" loading="lazy"><figcaption>Lower-level wet bar</figcaption></figure><figure data-big="img/house/62.jpg" data-cap="Game room arcade"><img src="img/house/t/62.jpg" alt="Game room arcade" loading="lazy"><figcaption>Game room arcade</figcaption></figure><figure data-big="img/house/03.jpg" data-cap="Shuffleboard"><img src="img/house/t/03.jpg" alt="Shuffleboard" loading="lazy"><figcaption>Shuffleboard</figcaption></figure></div></div><div class="pgrp"><h3>Floor plans</h3><div class="pgrid fp"><figure data-big="img/house/67.jpg" data-cap="Main floor"><img src="img/house/t/67.jpg" alt="Main floor" loading="lazy"><figcaption>Main floor</figcaption></figure><figure data-big="img/house/66.jpg" data-cap="Lower level"><img src="img/house/t/66.jpg" alt="Lower level" loading="lazy"><figcaption>Lower level</figcaption></figure><figure data-big="img/house/68.jpg" data-cap="Loft"><img src="img/house/t/68.jpg" alt="Loft" loading="lazy"><figcaption>Loft</figcaption></figure></div></div>
+</div></div>
+<div class="col">
+  <div class="panel">
+    <h2 id="j-meals">Meal sign-up</h2>
+    <table class="stack"><thead><tr><th>Meal</th><th>Family</th><th>What's planned</th><th></th></tr></thead><tbody id="meals"></tbody></table>
+    <form class="addrow" data-add="meals"><input placeholder="Add a meal, e.g. Sat 1/30 après-ski snacks" aria-label="New meal"><button class="btn">Add</button></form>
+  </div>
+  <div class="panel">
+    <h2 id="j-bring">Who's bringing what</h2>
+    <p class="muted">Add anything you’re bringing that others might need or might double up on: sleds, games, firewood, kitchen gear, snacks.</p>
+    <table class="stack"><thead><tr><th>Item</th><th>Family</th><th></th></tr></thead><tbody id="bring"></tbody></table>
+    <form class="addrow" data-add="bring"><input placeholder="What is your family bringing?" aria-label="New item to bring"><select aria-label="Which family" data-addfam><option value="">Family</option><option value="mcintosh">McIntosh</option><option value="wu">Wu</option><option value="owens">Owens</option></select><button class="btn">Add</button></form>
+  </div>
+  <div class="panel">
+    <h2 id="j-cost">House cost split</h2>
+    <div id="split"></div>
+  </div>
+  <div class="panel">
+    <h2 id="j-todo">To-do before the trip</h2>
+    <div id="todo"></div>
+    <form class="addrow" data-add="todo"><input placeholder="Add a to-do" aria-label="New to-do"><button class="btn">Add</button></form>
+  </div>
+</div>
+</div></section>
+<section id="v-resort" class="hide"><div class="trip">
+<div>
+ <div class="panel">
+  <h2>Trail map</h2>
+  <a class="tmap" href="img/resort/wintergreen-trail-map.jpg" target="_blank" rel="noopener"><img src="img/resort/trail-map-small.jpg" alt="Wintergreen Resort trail map" loading="lazy"></a>
+  <div class="hlinks" style="margin-top:10px"><a href="img/resort/wintergreen-trail-map.jpg" download="wintergreen-trail-map.jpg">Download full size (4760 × 2890)</a><a href="img/resort/wintergreen-trail-map.jpg" target="_blank" rel="noopener">Open full size</a></div>
+ </div>
+ <div class="panel">
+  <h2>Weather at the house</h2>
+  <p class="muted" style="margin:4px 0 10px">Live forecast from the National Weather Service.</p>
+  <div id="wx" class="wx"><p class="muted">Loading the forecast…</p></div>
+ </div>
+ <div class="panel">
+  <h2>Lift tickets for our dates</h2>
+  <p class="muted" style="margin:4px 0 10px">2026–27 rates. Buy online ahead: it’s $20 cheaper than the window, and tickets can’t be refunded or transferred. Our dates aren’t holiday dates.</p>
+  <table class="stack"><thead><tr><th>Ticket</th><th>Adult (13–64)</th><th>Youth (6–12)</th></tr></thead><tbody>
+   <tr><td>Thu 1/28, full day</td><td>$89</td><td>$69</td></tr>
+   <tr><td>Fri 1/29 or Sat 1/30, full day</td><td>$119</td><td>$81</td></tr>
+   <tr><td>Night (4 pm to close), Thu</td><td>$29</td><td>$19</td></tr>
+   <tr><td>Night, Fri or Sat</td><td>$49</td><td>$39</td></tr>
+  </tbody></table>
+  <p class="muted" style="margin:10px 0 0;font-size:14px">Lifts run about 9 am to 5 pm. Lessons booked as a ski school package include guaranteed lift access. Rates from the resort’s <a href="https://www.wintergreenresort.com/lift-tickets/" target="_blank" rel="noopener">lift ticket page</a>, checked Dec 16.</p>
+ </div>
+ <div class="panel">
+  <h2>Live slope cam</h2>
+  <div class="cam"><iframe src="https://www.resortcams.com/embed.php?cam=wintergreen-slopeside/iframe" title="Wintergreen slopeside webcam" loading="lazy" allowfullscreen></iframe></div>
+  <p class="muted" style="margin:8px 0 0;font-size:14px">More cams on the <a href="https://www.wintergreenresort.com/mountain-report-cams/" target="_blank" rel="noopener">mountain report</a>.</p>
+ </div>
+</div>
+<div class="col"><div class="panel"><h2>Snow and conditions</h2><ul class="rlinks"><li><a href="https://www.wintergreenresort.com/mountain-report-cams/" target="_blank" rel="noopener">Mountain report + webcams</a><span>Open lifts and runs, snow totals, live cams</span></li><li><a href="https://www.wintergreenresort.com/wp-content/uploads/2023/07/wintergreen-trail-map.pdf" target="_blank" rel="noopener">Trail map (PDF)</a><span>Slopes and lifts</span></li><li><a href="https://www.wintergreenresort.com/wp-content/uploads/2023/07/Wintergreen_Resort-Map.pdf" target="_blank" rel="noopener">Resort map (PDF)</a><span>Roads, lodges, dining</span></li><li><a href="https://forecast.weather.gov/MapClick.php?lat=37.9282&lon=-78.9479" target="_blank" rel="noopener">National Weather Service forecast</a><span>Hour-by-hour at the house</span></li><li><a href="https://www.wintergreenresort.com/wintergreen-app/" target="_blank" rel="noopener">Wintergreen app</a><span>Lift status and tickets on your phone</span></li></ul></div><div class="panel"><h2>Tickets, lessons and rentals</h2><ul class="rlinks"><li><a href="https://www.wintergreenresort.com/lift-tickets/" target="_blank" rel="noopener">Lift tickets</a><span>Rates, pick-up, lift hours and FAQ</span></li><li><a href="https://www.wintergreenresort.com/lessons/" target="_blank" rel="noopener">Ski and snowboard lessons</a><span>Group and private lessons</span></li><li><a href="https://www.wintergreenresort.com/activity/treehouse/" target="_blank" rel="noopener">Kids programs (Treehouse)</a><span>Lessons for young kids</span></li><li><a href="https://www.wintergreenresort.com/activity/rentals/" target="_blank" rel="noopener">Rentals</a><span>Skis, boards, helmets, outerwear</span></li><li><a href="https://www.wintergreenresort.com/activity/tubing-2/" target="_blank" rel="noopener">Snow tubing (The Plunge)</a><span>Tubing park</span></li></ul></div><div class="panel"><h2>Getting around and eating</h2><ul class="rlinks"><li><a href="https://www.google.com/maps/dir/?api=1&destination=37.9281817,-78.9478825" target="_blank" rel="noopener">Directions to the house</a><span>Google Maps</span></li><li><a href="https://www.wintergreenresort.com/shuttle/" target="_blank" rel="noopener">Resort shuttle</a><span>Free rides around the mountain</span></li><li><a href="https://www.wintergreenresort.com/dining-overview/" target="_blank" rel="noopener">Dining</a><span>Restaurants on the mountain</span></li><li><a href="https://www.wintergreenresort.com/the-market-at-wintergreen/" target="_blank" rel="noopener">The Market</a><span>Groceries on the mountain</span></li><li><a href="https://www.wintergreenresort.com/the-wintergreen-weekly/" target="_blank" rel="noopener">Weekly hours</a><span>What’s open this week</span></li></ul></div><div class="panel"><h2>Policies and safety</h2><ul class="rlinks"><li><a href="https://www.wintergreenresort.com/winter-sports-responsibility-code/" target="_blank" rel="noopener">Winter Sports Responsibility Code</a><span>Rules on the slopes</span></li><li><a href="https://www.wintergreenresort.com/winter-sports-safety-act/" target="_blank" rel="noopener">Virginia Winter Sports Safety Act</a><span>State law for skiers</span></li><li><a href="https://www.wintergreenresort.com/safety-stats/" target="_blank" rel="noopener">Safety + stats</a><span>Ski patrol and safety info</span></li><li><a href="https://www.wintergreenresort.com/lost-found/" target="_blank" rel="noopener">Lost + found</a><span>If something goes missing</span></li></ul></div>
+ <p class="muted" style="font-size:14px">Resort: 434-325-2200 · Ski patrol: 434-325-8365 · info@wintergreenresort.com</p>
+</div>
+</div></section>
+<section id="v-houses" class="hide">
   <div class="bar" id="bar">
     <label class="muted" for="sort">Sort</label>
     <select id="sort"><option value="fit">Best fit first</option><option value="price">Price: low to high</option><option value="mins">Closest to slopes</option><option value="br">Most bedrooms</option><option value="score" selected>Alex’s score</option></select>
@@ -191,28 +327,7 @@ td input,td select{width:100%;border:1px solid var(--line);border-radius:10px;pa
   </div>
 </div></section>
 
-<section id="v-meals" class="hide"><div class="col">
-  <div class="panel">
-    <h2>Meal sign-up</h2>
-    <p class="muted">Pick a family for each meal and note what's planned. Add or remove rows to fit your plans. <span id="saveNote"></span></p>
-    <table class="stack"><thead><tr><th>Meal</th><th>Family</th><th>What's planned</th><th></th></tr></thead><tbody id="meals"></tbody></table>
-    <form class="addrow" data-add="meals"><input placeholder="Add a meal, e.g. Sat 1/30 après-ski snacks" aria-label="New meal"><button class="btn">Add</button></form>
-  </div>
-  <div class="panel">
-    <h2>Who's bringing what</h2>
-    <table class="stack"><thead><tr><th>Item</th><th>Family</th><th></th></tr></thead><tbody id="bring"></tbody></table>
-    <form class="addrow" data-add="bring"><input placeholder="Add an item, e.g. Kids’ ski helmets" aria-label="New item to bring"><button class="btn">Add</button></form>
-  </div>
-  <div class="panel">
-    <h2>House cost split</h2>
-    <div id="split"></div>
-  </div>
-  <div class="panel">
-    <h2>To-do before the trip</h2>
-    <div id="todo"></div>
-    <form class="addrow" data-add="todo"><input placeholder="Add a to-do" aria-label="New to-do"><button class="btn">Add</button></form>
-  </div>
-</div></section>
+
 </div></main>
 <div class="toast" id="toast"></div>
 
@@ -227,8 +342,8 @@ const VOTERS=[['alex','Alex'],['nikki','Nikki'],['silas','Silas'],['jen','Jen'],
 const VN=Object.fromEntries(VOTERS);
 const DEF={
  meals:[['m-thu28-d','Thu 1/28 dinner (arrival night)'],['m-fri29-b','Fri 1/29 breakfast'],['m-fri29-l','Fri 1/29 lunch'],['m-fri29-d','Fri 1/29 dinner'],['m-sat30-b','Sat 1/30 breakfast'],['m-sat30-l','Sat 1/30 lunch'],['m-sat30-d','Sat 1/30 dinner'],['m-sun31-b','Sun 1/31 breakfast (checkout morning)']],
- bring:[['air','Full-size air mattress'],['pnp','Pack \u2019n play / toddler bed if needed'],['firewood','Firewood / s\u2019mores supplies'],['coffee','Coffee, creamer, breakfast basics'],['drinks','Drinks + snacks for the house'],['games','Board games / kid movies'],['sleds','Sleds (if snow) + hand warmers'],['paper','Paper towels, trash bags, dish soap']],
- todo:[['t1','Pick the house and book it (check each house\u2019s cancellation policy)'],['t2','Book ski lessons for the kids 4 and up at Wintergreen\u2019s ski school. Weekend lessons sell out.'],['t3','Reserve rental gear or lift tickets online ahead of time, which is usually cheaper'],['t4','Confirm house guest limits count toddlers (several list 12)'],['t5','Plan who stays at the house with Jackie and the little ones each day']]};
+ bring:[],
+ todo:[['t2','Book kids\u2019 ski lessons'],['t3','Reserve rental gear and lift tickets']]};
 let lists={};for(const k in DEF)lists[k]=DEF[k].map(([id,label])=>({id,label}));
 try{const ls=JSON.parse(localStorage.getItem('wg-lists')||'null');if(ls)for(const k in DEF)if(Array.isArray(ls[k]))lists[k]=ls[k]}catch(_){}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -319,7 +434,7 @@ function finalists(){return H.filter(h=>!out.has(h.id))}
 function renderVote(){
  const F=finalists();
  $('voteIntro').textContent=F.length+' houses are still in. Give your 1st, 2nd and 3rd choice (3, 2 and 1 points).'+(db?'':' Couldn’t reach the shared database, so votes save on this device for now.');
- $('famPick').innerHTML=myFam?'<p style="margin:0 0 6px">Voting as <b>'+esc(VN[myFam])+'</b>. Not you? Use the link at the top of the page.</p>':'<button type="button" class="btn main" id="pickName">Pick your name to vote</button>';
+ $('famPick').innerHTML=myFam?'<p style="margin:0 0 6px">Voting as <b>'+esc(VN[myFam])+'</b>. Not you? Use the link at the top of the page.</p>':'<button type="button" class="btn main" id="pickName">Pick your name</button>';
  const cur=draft;
  $('voteList').innerHTML=F.map(h=>'<div class="vrow"><img src="'+h.imgs[0]+'" alt=""><div><b>'+esc(h.name)+'</b><div class="muted">'+money(h.total/3)+' per family · '+h.br+' BR · '+(h.hot?'hot tub':'no hot tub')+((scores[h.id]?.s)?' · Alex’s score '+'★'.repeat(scores[h.id].s):'')+'</div></div><div class="rk">'+[1,2,3].map(r=>'<button data-r="'+r+'" data-h="'+h.id+'" class="'+(cur[r]===h.id?'on':'')+'" aria-label="Rank '+esc(h.name)+' number '+r+'">'+r+'</button>').join('')+'</div></div>').join('');
  $('saveVote').disabled=!myFam;$('voteState').textContent=myFam?(votes[myFam]?'Saved vote on file for '+VN[myFam]+'.':''):'Choose your name first.';
@@ -334,7 +449,7 @@ async function claim(k){if(!LOCKED.includes(k))return true;if(claims[k])return c
  try{await db.doc('claims/'+k).set({h:myHash,at:Date.now()});claims[k]=myHash;return true}catch(e){toast('Couldn\u2019t save that. Try again.');return false}}
 async function meChange(){if(myFam&&claims[myFam]&&claims[myFam]===myHash){const n=VN[myFam];if(!confirm('Not '+n+'? This frees up the name '+n+' and removes '+n+'’s vote.'))return;const k=myFam;try{await db.doc('votes/'+k).delete()}catch(_){}try{await db.doc('claims/'+k).delete()}catch(_){}delete claims[k];delete votes[k];try{localStorage.setItem('wg-votes',JSON.stringify(votes))}catch(_){}myFam='';isOwner=false;try{localStorage.setItem('wg-me','')}catch(_){}loadDraft();renderVote();renderMe();renderWho();renderHouses();toast(n+' is free again')}$('whoOv').classList.remove('hide')}
 async function setMe(k){if(VN[k]&&!canPick(k)){toast(VN[k]+' is already taken on another device');return}if(VN[k]&&!(await claim(k)))return;myFam=VN[k]?k:'';isOwner=ownerNow();try{localStorage.setItem('wg-me',myFam)}catch(_){}loadDraft();renderVote();renderMe();renderWho();renderHouses();const o=$('whoOv');if(o)o.classList.add('hide')}
-function renderMe(){const m=$('meBox');if(!m)return;m.innerHTML=myFam?'Hi, <b>'+esc(VN[myFam])+'</b> · <button type="button" id="meChange">Not you?</button>'+((myFam&&claims[myFam]&&claims[myFam]===myHash)?' · <button type="button" id="devLink">Copy link for your other devices</button>':''):'<button type="button" id="meChange">Pick your name to vote</button>'}
+function renderMe(){const m=$('meBox');if(!m)return;m.innerHTML=myFam?'Hi, <b>'+esc(VN[myFam])+'</b> · <button type="button" id="meChange">Not you?</button>'+((myFam&&claims[myFam]&&claims[myFam]===myHash)?' · <button type="button" id="devLink">Copy link for your other devices</button>':''):'<button type="button" id="meChange">Pick your name</button>'}
 document.addEventListener('click',async e=>{if(e.target.id!=='devLink')return;const u=location.origin+location.pathname+'?k='+myTok+'&n='+myFam;try{await navigator.clipboard.writeText(u);toast('Copied. Open it on your other phone or computer (keep it private).')}catch(_){prompt('Open this link on your other device (keep it private):',u)}});
 document.addEventListener('click',e=>{if(e.target.id==='meChange'){meChange();return}const b=e.target.closest('[data-who]');if(b){if(b.dataset.who)setMe(b.dataset.who);else $('whoOv').classList.add('hide')}});
 function loadDraft(){draft=Object.assign({},votes[myFam]?.ranks||{})}
@@ -359,21 +474,25 @@ $('copyText').onclick=async()=>{try{await navigator.clipboard.writeText($('group
 const famSel=(v,attr,famOnly)=>'<select '+attr+'><option value="">Open</option>'+FAM.map(([k,n])=>'<option value="'+k+'"'+(v===k?' selected':'')+'>'+n+'</option>').join('')+(famOnly?'</select>':'<option value="out"'+(v==='out'?' selected':'')+'>Order in</option><option value="yoyo"'+(v==='yoyo'?' selected':'')+'>YOYO</option></select>');
 function renderMeals(){
  const rm=(L,id,n)=>'<button type="button" class="rm" data-rm="'+L+'" data-id="'+esc(id)+'" aria-label="Remove '+esc(n)+'">\u00d7</button>';
- $('meals').innerHTML=lists.meals.map(({id:k,label:n})=>{const m=meals[k]||{};return '<tr><td><b>'+esc(n)+'</b></td><td>'+famSel(m.fam||'','data-m="'+esc(k)+'" aria-label="Family for '+esc(n)+'"')+'</td><td><input data-md="'+esc(k)+'" value="'+esc(m.dish||'')+'" placeholder="e.g. tacos" aria-label="What\u2019s planned for '+esc(n)+'"></td><td class="rmc">'+rm('meals',k,n)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="muted">No meals yet. Add one below.</td></tr>';
- $('bring').innerHTML=lists.bring.map(({id:k,label:n})=>'<tr><td>'+esc(n)+'</td><td>'+famSel(bring[k]||'','data-b="'+esc(k)+'" aria-label="Who brings '+esc(n)+'"',true)+'</td><td class="rmc">'+rm('bring',k,n)+'</td></tr>').join('')||'<tr><td colspan="3" class="muted">Nothing on the list. Add an item below.</td></tr>';
+ const EX={breakfast:['pancakes','eggs','bagels','waffles'],lunch:['sandwiches','soup','hot dogs'],dinner:['pizza','burgers','spaghetti','chili']},cnt={};
+ const ex=n=>{const s=n.toLowerCase();const k=s.includes('breakfast')?'breakfast':s.includes('lunch')?'lunch':s.includes('dinner')?'dinner':'';if(!k)return 'e.g. chips and dip';const i=cnt[k]=(cnt[k]??-1)+1;return 'e.g. '+EX[k][i%EX[k].length]};
+ $('meals').innerHTML=lists.meals.map(({id:k,label:n})=>{const m=meals[k]||{};return '<tr><td><b>'+esc(n)+'</b></td><td>'+famSel(m.fam||'','data-m="'+esc(k)+'" aria-label="Family for '+esc(n)+'"')+'</td><td><input data-md="'+esc(k)+'" value="'+esc(m.dish||'')+'" placeholder="'+ex(n)+'" aria-label="What\u2019s planned for '+esc(n)+'"></td><td class="rmc">'+rm('meals',k,n)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="muted">No meals yet. Add one below.</td></tr>';
+ $('bring').innerHTML=lists.bring.map(({id:k,label:n})=>'<tr><td>'+esc(n)+'</td><td>'+famSel(bring[k]||'','data-b="'+esc(k)+'" aria-label="Who brings '+esc(n)+'"',true)+'</td><td class="rmc">'+rm('bring',k,n)+'</td></tr>').join('')||'<tr><td colspan="3" class="muted">Nothing here yet. Be the first to add something below.</td></tr>';
  const tdEl=$('todo');if(!(document.activeElement&&document.activeElement.classList.contains('tdx')&&tdEl.contains(document.activeElement))){tdEl.innerHTML=lists.todo.map((t,i)=>'<div class="tdrow" draggable="true" data-id="'+esc(t.id)+'"><span class="grip" title="Drag to reorder" aria-hidden="true">⠇</span><input type="checkbox" data-t="'+esc(t.id)+'"'+(t.done?' checked':'')+' aria-label="Done: '+esc(t.label)+'"><textarea class="tdx'+(t.done?' done':'')+'" rows="1" data-e="'+esc(t.id)+'" aria-label="Edit to-do">'+esc(t.label)+'</textarea><span class="mv"><button type="button" data-mv="'+esc(t.id)+'" data-d="-1" aria-label="Move up"'+(i===0?' disabled':'')+'>▲</button><button type="button" data-mv="'+esc(t.id)+'" data-d="1" aria-label="Move down"'+(i===lists.todo.length-1?' disabled':'')+'>▼</button></span>'+rm('todo',t.id,t.label)+'</div>').join('')||'<p class="muted">No to-dos. Add one below.</p>';tdEl.querySelectorAll('.tdx').forEach(fitTa)}
- $('saveNote').textContent=db?'Changes save for everyone.':'Couldn’t reach the shared database, so changes save on this device for now.'}
+ const sn=$('saveNote');if(sn)sn.textContent=db?'Changes save for everyone.':'Couldn’t reach the shared database, so changes save on this device for now.'}
 async function saveList(k){try{localStorage.setItem('wg-lists',JSON.stringify(lists))}catch(_){}if(db){try{await db.doc('lists/'+k).set({items:lists[k]})}catch(e){toast('Couldn\u2019t save to the shared page')}}}
-document.querySelectorAll('form[data-add]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const inp=f.querySelector('input');const v=inp.value.trim().slice(0,200);if(!v)return;const k=f.dataset.add;lists[k]=lists[k].concat([{id:'u'+Date.now().toString(36),label:v}]);inp.value='';saveList(k);renderMeals();toast('Added')}));
-$('v-meals').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const k=b.dataset.rm,id=b.dataset.id;const it=lists[k].find(x=>x.id===id);lists[k]=lists[k].filter(x=>x.id!==id);saveList(k);renderMeals();toast('Removed '+(it?it.label.slice(0,40):''))});
+document.querySelectorAll('form[data-add]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const inp=f.querySelector('input');const v=inp.value.trim().slice(0,200);if(!v)return;const k=f.dataset.add;const nid='u'+Date.now().toString(36);lists[k]=lists[k].concat([{id:nid,label:v}]);inp.value='';const fs=f.querySelector('[data-addfam]');if(fs&&fs.value){bring[nid]=fs.value;put('bring/'+nid,{fam:fs.value},'bring');fs.value=''}saveList(k);renderMeals();toast('Added')}));
+$('v-trip').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const k=b.dataset.rm,id=b.dataset.id;const it=lists[k].find(x=>x.id===id);lists[k]=lists[k].filter(x=>x.id!==id);saveList(k);renderMeals();toast('Removed '+(it?it.label.slice(0,40):''))});
 async function put(path,val,store){try{localStorage.setItem('wg-'+store,JSON.stringify(store==='meals'?meals:bring))}catch(_){}if(db){try{await db.doc(path).set(val)}catch(e){toast('Couldn’t save to the shared page')}}}
 $('meals').addEventListener('change',e=>{const t=e.target;const k=t.dataset.m||t.dataset.md;if(!k)return;const m=Object.assign({},meals[k]||{});if(t.dataset.m)m.fam=t.value;else m.dish=t.value.slice(0,200);meals[k]=m;put('meals/'+k,m,'meals');toast('Saved')});
 $('bring').addEventListener('change',e=>{const k=e.target.dataset.b;if(!k)return;bring[k]=e.target.value;put('bring/'+k,{fam:e.target.value},'bring');toast('Saved')});
 function renderSplit(){
  const pts={};for(const f in votes){const r=votes[f].ranks||{};for(const k of [1,2,3])if(r[k])pts[r[k]]=(pts[r[k]]||0)+(4-k)}
- const lead=Object.entries(pts).sort((a,b)=>b[1]-a[1])[0];const h=lead?H.find(x=>x.id===lead[0]):finalists().sort((a,b)=>fit(b)-fit(a))[0];
+ const lead=null;const h=H.find(x=>x.id==='chalet');
  if(!h){$('split').innerHTML='<p class="muted">Bring a house back to see the split.</p>';return}
- $('split').innerHTML='<p class="muted">'+(lead?'Vote leader':'Current top pick')+': <b>'+esc(h.name)+'</b></p><table><tbody>'+FAM.map(([k,n])=>'<tr><td>'+n+'</td><td style="text-align:right;white-space:nowrap">'+money(h.total/3)+'</td></tr>').join('')+'<tr><td><b>Total, all-in</b></td><td style="text-align:right"><b>'+money(h.total)+'</b></td></tr></tbody></table>'}
+ $('split').innerHTML='<table><tbody>'+FAM.map(([k,n])=>'<tr><td>'+n+'</td><td style="white-space:nowrap">'+(k==='mcintosh'?'<span class="muted">Paid the host</span>':'<label class="paid"><input type="checkbox" data-paid="'+k+'"'+(paid[k]?' checked':'')+(isOwner?'':' disabled')+'> Paid Alex</label>')+'</td><td style="text-align:right;white-space:nowrap">'+money(h.total/3)+'</td></tr>').join('')+'<tr><td><b>Total with tax</b></td><td></td><td style="text-align:right"><b>'+money(h.total)+'</b></td></tr></tbody></table>'}
+let paid={};try{paid=JSON.parse(localStorage.getItem('wg-paid')||'{}')||{}}catch(_){}
+$('split').addEventListener('change',async e=>{const k=e.target.dataset.paid;if(!k||!isOwner)return;paid=Object.assign({},paid,{[k]:e.target.checked});try{localStorage.setItem('wg-paid',JSON.stringify(paid))}catch(_){}if(db){try{await db.doc('state/paid').set(paid)}catch(_){toast('Couldn\u2019t save to the shared page')}}toast(e.target.checked?'Marked as paid':'Marked as not paid')});
 function fitTa(a){if(!a.offsetParent)return;a.style.height='auto';a.style.height=a.scrollHeight+'px'}
 const refitTodo=()=>setTimeout(()=>$('todo').querySelectorAll('.tdx').forEach(fitTa),0);addEventListener('hashchange',refitTodo);addEventListener('resize',refitTodo);
 $('todo').addEventListener('input',e=>{if(e.target.classList.contains('tdx'))fitTa(e.target)});
@@ -389,14 +508,32 @@ $('todo').addEventListener('dragend',()=>{dragId=null;$('todo').querySelectorAll
 $('todo').addEventListener('change',e=>{const id=e.target.dataset.t;if(!id)return;lists.todo=lists.todo.map(t=>t.id===id?Object.assign({},t,{done:e.target.checked}):t);saveList('todo');const ta=e.target.parentNode.querySelector('.tdx');if(ta)ta.classList.toggle('done',e.target.checked)});
 try{votes=JSON.parse(localStorage.getItem('wg-votes')||'{}');for(const k in votes)if(!VN[k])delete votes[k];meals=JSON.parse(localStorage.getItem('wg-meals')||'{}');bring=JSON.parse(localStorage.getItem('wg-bring')||'{}')}catch(_){}
 voteBadge();renderMe();
-try{if(!localStorage.getItem('wg-me')&&!sessionStorage.getItem('wg-asked')){$('whoOv').classList.remove('hide');sessionStorage.setItem('wg-asked','1')}}catch(_){$('whoOv').classList.remove('hide')}
+
 
 /* routing */
-function route(){const v=['houses','map','vote','meals'].includes(location.hash.slice(1))?location.hash.slice(1):'houses';
- for(const s of ['houses','map','vote','meals'])$('v-'+s).classList.toggle('hide',s!==v);
+function route(){let v=location.hash.slice(1);if(v==='meals')v='trip';if(!['houses','map','vote','trip','resort'].includes(v))v='trip';
+ for(const s of ['houses','map','vote','trip','resort'])$('v-'+s).classList.toggle('hide',s!==v);
  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
- if(v==='meals'){renderMeals();renderSplit()}
+ if(v==='trip'){renderMeals();renderSplit()}
+ if(v==='resort')loadWx();
  if(v==='map'){initBig();setTimeout(()=>big&&big.invalidateSize(),50)}}
+
+/* weather */
+let wxDone=false;
+async function loadWx(){if(wxDone)return;wxDone=true;const el=$('wx');
+ try{const pt=await fetch('https://api.weather.gov/points/37.9282,-78.9479').then(r=>{if(!r.ok)throw 0;return r.json()});
+  const fc=await fetch(pt.properties.forecast).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const P=fc.properties.periods.slice(0,6);
+  el.innerHTML=P.map(p=>'<div class="wxp"><b>'+esc(p.name)+'</b><span class="wxt">'+esc(String(p.temperature))+'°'+esc(p.temperatureUnit)+'</span><span>'+esc(p.shortForecast)+'</span>'+(p.probabilityOfPrecipitation&&p.probabilityOfPrecipitation.value?'<span class="muted">'+esc(String(p.probabilityOfPrecipitation.value))+'% chance of precip</span>':'')+'</div>').join('')}
+ catch(_){wxDone=false;el.innerHTML='<p class="muted">Couldn’t load the forecast. <a href="https://forecast.weather.gov/MapClick.php?lat=37.9282&lon=-78.9479" target="_blank" rel="noopener">See it on weather.gov</a>.</p>'}}
+
+/* photo lightbox */
+{const figs=()=>[...document.querySelectorAll('#v-trip [data-big]')];let cur=-1,box=null;
+ const close=()=>{if(box)box.hidden=true;cur=-1};
+ const show=i=>{const f=figs();if(!f.length)return;cur=(i+f.length)%f.length;const el=f[cur];if(!box){box=document.createElement('div');box.className='lb';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.innerHTML='<button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous photo">‹</button><img alt=""><p></p><button class="nx" aria-label="Next photo">›</button>';document.body.appendChild(box);box.addEventListener('click',e=>{if(e.target.classList.contains('pv'))show(cur-1);else if(e.target.classList.contains('nx'))show(cur+1);else if(e.target===box||e.target.classList.contains('x'))close()})}
+  const im=box.querySelector('img');im.src=el.dataset.big;im.alt=el.dataset.cap||'';box.querySelector('p').textContent=el.dataset.cap||'';box.hidden=false;box.querySelector('.x').focus()};
+ document.addEventListener('click',e=>{const f=e.target.closest('#v-trip [data-big]');if(f){e.preventDefault();show(figs().indexOf(f))}});
+ document.addEventListener('keydown',e=>{if(!box||box.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)})}
 addEventListener('hashchange',route);
 loadDraft();renderHouses();renderVote();route();
 
@@ -423,9 +560,10 @@ function mkDb(sb){
  renderVote();renderMeals();
  db.doc('state/main').onSnapshot(s=>{if(s.exists){const d=s.data();if(Array.isArray(d.out)){out=new Set(d.out.filter(x=>H.some(h=>h.id===x)));renderHouses();renderVote();refreshPins()}}else if(isOwner&&out.size&&!s.metadata?.fromCache){saveOut()}},()=>{});
  db.doc('state/scores').onSnapshot(s=>{if(s.exists&&s.data().v&&!document.activeElement?.dataset?.note){scores=Object.assign({},s.data().v);try{localStorage.setItem('wg-scores',JSON.stringify(scores))}catch(_){}renderHouses();refreshPins()}else if(!s.exists&&isOwner&&Object.keys(scores).length&&!s.metadata?.fromCache)saveScores()},()=>{});
- db.collection('votes').onSnapshot(q=>{const v={};q.docs.forEach(d=>{if(VN[d.id])v[d.id]=d.data()});votes=v;if(!document.activeElement?.closest?.('#voteList'))loadDraft();renderVote();if(!$('v-meals').classList.contains('hide'))renderSplit()},()=>{});
+ db.collection('votes').onSnapshot(q=>{const v={};q.docs.forEach(d=>{if(VN[d.id])v[d.id]=d.data()});votes=v;if(!document.activeElement?.closest?.('#voteList'))loadDraft();renderVote();if(!$('v-trip').classList.contains('hide'))renderSplit()},()=>{});
  db.collection('lists').onSnapshot(q=>{let ch=false;q.docs.forEach(d=>{const it=d.data().items;if(DEF[d.id]&&Array.isArray(it)){lists[d.id]=it.filter(x=>x&&typeof x.id==='string'&&typeof x.label==='string');ch=true}});if(ch){try{localStorage.setItem('wg-lists',JSON.stringify(lists))}catch(_){}if(!document.activeElement?.closest?.('#v-meals'))renderMeals()}},()=>{});
  db.collection('meals').onSnapshot(q=>{q.docs.forEach(d=>meals[d.id]=d.data());if(!document.activeElement?.closest?.('#meals'))renderMeals()},()=>{});
+ db.doc('state/paid').onSnapshot(s=>{if(s.exists){paid=Object.assign({},s.data());renderSplit()}},()=>{});
  db.collection('bring').onSnapshot(q=>{q.docs.forEach(d=>bring[d.id]=d.data().fam||'');if(!document.activeElement?.closest?.('#bring'))renderMeals()},()=>{});
  db.collection('claims').onSnapshot(q=>{claims={};q.docs.forEach(d=>{const h=d.data()&&d.data().h;if(h)claims[d.id]=h});
   if(myFam&&LOCKED.includes(myFam)&&claims[myFam]&&claims[myFam]!==myHash){myFam='';try{localStorage.setItem('wg-me','')}catch(_){}loadDraft();renderVote()}
